@@ -86,40 +86,40 @@ HEROES = [
 # Cards: (num, region, headline, deck, source, badge, art, pin lat/lon, city)
 CARDS = [
     (1, "MIDDLE EAST", "Gaza: Israel kills senior Hamas education official",
-     "Khaled Abu Nada and his wife die in a Deir al-Balah strike; 9 killed overnight, the third straight night of raids.",
+     "Khaled Abu Nada and his wife die in a Deir al-Balah strike; 9 killed overnight.",
      "Reuters", "C", "gaza", (31.42, 34.35), "Deir al-Balah"),
     (2, "EUROPE", "Kyiv mall hit as Russia fires ballistic missiles",
-     "Seven wounded in Desnianskyi; 113 drones in the overnight raid. Ukraine hits Savasleyka air base, damaging 5 jets.",
+     "Seven wounded in Desnianskyi; 113 drones in the overnight raid.",
      "Reuters", "C", "missile", (50.45, 30.52), "Kyiv"),
     (3, "ASIA", "Bogor mine flood: 13 dead, 13 missing",
-     "An illegal gold mine floods 100 metres underground after heavy rain. Rescuers race the water as families wait above.",
+     "An illegal gold mine floods 100 metres underground; rescuers race the water.",
      "Reuters / AP", "C", "mine", (-6.60, 106.80), "Bogor"),
     (4, "MIDDLE EAST", "Netanyahu judge urges bribery charge dropped",
-     "The judge in Case 4000 recommends prosecutors drop the sole bribery count against the prime minister.",
+     "The judge in Case 4000 recommends prosecutors drop the sole bribery count.",
      "Al Jazeera", "C", "court", (31.77, 35.21), "Jerusalem"),
     (5, "ASIA", "Kim tours nuclear plant, pushes tactical arms",
-     "Kim Jong Un visits a nuclear-materials factory and urges wider deployment of tactical nuclear weapons.",
+     "Kim Jong Un visits a nuclear-materials factory, urging wider tactical nuclear deployment.",
      "KCNA / AP", "C", "nuclear", (39.03, 125.75), "Pyongyang"),
     (6, "EUROPE", "UK net migration falls to 77,000",
      "The lowest since 1997 outside the pandemic, ONS data show, in the year to June 2026.",
      "ONS", "C", "migration", (51.50, -0.13), "London"),
     (7, "EUROPE", "Russia approves record post-Soviet military budget",
-     "Moscow signs off its biggest defence budget since the Soviet era as the war grinds into a fourth year.",
+     "Moscow signs off its biggest defence budget since the Soviet era as the war grinds on.",
      "Reuters", "C", "budget", (55.76, 37.62), "Moscow"),
     (8, "ASIA", "Bangkok oil depot blast hurts seven",
-     "An explosion at a Bangkok oil depot injures seven and triggers evacuations; the fire is out in about 30 minutes.",
+     "An explosion at a Bangkok oil depot injures seven; the fire is out in about 30 minutes.",
      "Civitas Times", "C", "blast", (13.76, 100.50), "Bangkok"),
     (9, "EUROPE", "Germany arrests two over synagogue plot",
-     "Two Iraqi suspects are held in Cologne and Heidelberg over an alleged plot to attack a synagogue in late March.",
+     "Two Iraqi suspects are held in Cologne and Heidelberg over an alleged synagogue plot.",
      "Reuters", "C", "arrest", (50.94, 6.96), "Cologne"),
     (10, "EUROPE", "Five nations order 430 CV90 fighting vehicles",
-     "Finland, Sweden, Norway, Lithuania and the Netherlands buy jointly from BAE Systems in a deal worth over €7.5bn.",
+     "Five nations buy jointly from BAE Systems in a deal worth over €7.5bn.",
      "Reuters", "C", "tank", (60.17, 24.94), "Helsinki"),
     (11, "EUROPE", "Britain signs £8bn Babcock submarine deal",
-     "A five-year contract to upgrade nuclear submarine facilities, creating 3,000 jobs at Plymouth, Clyde and Bristol.",
+     "A five-year contract to upgrade nuclear submarine facilities, creating 3,000 jobs.",
      "Reuters", "C", "sub", (50.37, -4.14), "Plymouth"),
     (12, "AMERICAS", "Trump demands probe into GDP figures",
-     "Q3 growth is revised up to 4.3% from 3.4%. Trump calls the pre-midterm numbers 'fake' and seeks an investigation.",
+     "Q3 growth is revised up to 4.3% from 3.4%. Trump calls the numbers 'fake'.",
      "Reuters", "CL", "chart", (38.90, -77.04), "Washington"),
 ]
 
@@ -128,7 +128,7 @@ ALSO = [
     ("Coalition destroys 50 Houthi targets in Yemen", "C"),
     ("Houthi projectile hits Jazan refinery; 1 worker killed", "C"),
     ("Drone attack in Kuwait kills 2 Italian technicians", "C"),
-    ("Iraq PM cracks down on two powerful armed factions", "C"),
+    ("Iraq PM cracks down on two armed factions", "C"),
     ("Australia-Fiji treaties enter into force", "C"),
     ("US and Qatar to help Venezuela clear bank arrears", "R"),
     ("Schaeffler sells 6.5% of Indian unit for $330m", "C"),
@@ -136,24 +136,24 @@ ALSO = [
     ("Eisenkot seals first Israel coalition deal", "R"),
     ("Merz warns Russia's ambitions go beyond Ukraine", "R"),
     ("Norse Atlantic suspends all flights, warns of failure", "C"),
-    ("Poundland enters administration; 11,000 jobs at risk", "C"),
-    ("Malaysia sues Google for $146m over harmful content", "C"),
+    ("Poundland in administration; 11,000 jobs at risk", "C"),
+    ("Malaysia sues Google for $146m over content", "C"),
     ("Kenya court halts US-backed Ebola facility", "C"),
     ("Copernicus: longest stretch above 2°C of warming", "C"),
     ("Nvidia halts AI server shipments to four countries", "R"),
     ("US bitcoin funds hit a record $4.94bn", "R"),
     ("Spain heads to snap election on Sunday", "C"),
     ("Europe stocks rebound; STOXX 600 up 1.6%", "C"),
-    ("SpaceX gets FCC nod for 1m orbital modules (25 Nov)", "C"),
+    ("SpaceX gets FCC nod for 1m modules (25 Nov)", "CL"),
     ("Kushner calls Putin a 'significant figure'", "R"),
 ]
 
 # DATE CHECK: stories deliberately LEFT OUT -- they are NOT 26 Nov news.
 DATE_CHECK = [
     ("Cairo tanker blast", "25 Nov"),
-    ("Cartagena hostages freed", "25 Nov"),
-    ("Australia-Solomon pact", "25 Nov"),
-    ("UK energy +26%", "ann. 25 Nov"),
+    ("Cartagena hostages", "25 Nov"),
+    ("Australia-Solomon", "25 Nov"),
+    ("UK energy +26%", "25 Nov"),
     ("Huawei guilty verdict", "24 Nov"),
     ("UNRWA worker killed", "23 Nov"),
     ("Belgium general strike", "23 Nov"),
@@ -235,19 +235,18 @@ def scene(draw, kind, x, y, w, h):
     elif kind == "gaza":
         draw.rectangle([x, y + h - 26, x + w, y + h], fill=(150, 120, 85))
         draw.polygon([(cx - 40, y + h - 26), (cx, y + 8), (cx + 40, y + h - 26)], fill=(120, 100, 75))
-        draw.rectangle([cx - 8, y + h - 44, cx + 8, y + h - 26], fill=(60, 50, 40))
+        draw.rectangle([cx - 8, y + 2, cx + 8, y + h - 26], fill=(60, 50, 40))
         draw.ellipse([x + w - 26, y + 8, x + w - 10, y + 24], fill=(255, 200, 80))
     elif kind == "missile":
-        draw.rectangle([x, y + h - 18, x + w, y + h], fill=(110, 105, 95))
-        draw.polygon([(cx - 30, y + h - 18), (cx - 6, y + h - 44), (cx + 18, y + h - 44), (cx + 34, y + h - 18)], fill=(140, 135, 125))
-        draw.rectangle([cx - 6, y + h - 62, cx + 18, y + h - 44], fill=(90, 85, 80))
-        draw.line([cx + 6, y + 6, cx + 6, y + h - 62], fill=(176, 30, 40), width=3)
+        draw.rectangle([x, y + h - 8, x + w, y + h], fill=(110, 105, 95))
+        draw.polygon([(cx - 30, y + h - 8), (cx - 6, y + 10), (cx + 18, y + 10), (cx + 34, y + h - 8)], fill=(140, 135, 125))
+        draw.rectangle([cx - 6, y + 2, cx + 18, y + 10], fill=(90, 85, 80))
         draw.ellipse([cx + 2, y + 2, cx + 10, y + 10], fill=(255, 120, 40))
     elif kind == "mine":
         draw.rectangle([x, y + h - 30, x + w, y + h], fill=(70, 90, 110))
         draw.rectangle([x, y, x + w, y + h - 30], fill=(140, 115, 80))
-        draw.ellipse([cx - 18, y + h - 52, cx + 18, y + h - 16], fill=(40, 40, 40))
-        draw.polygon([(cx - 30, y + h - 30), (cx - 12, y + h - 58), (cx + 12, y + h - 58), (cx + 30, y + h - 30)], fill=(90, 70, 45))
+        draw.ellipse([cx - 18, y + 2, cx + 18, y + h - 16], fill=(40, 40, 40))
+        draw.polygon([(cx - 30, y + h - 30), (cx - 12, y + 2), (cx + 12, y + 2), (cx + 30, y + h - 30)], fill=(90, 70, 45))
     elif kind == "court":
         draw.rectangle([x, y + h - 20, x + w, y + h], fill=(120, 100, 70))
         draw.rectangle([cx - 34, y + 10, cx + 34, y + h - 20], fill=(240, 236, 220))
@@ -255,27 +254,27 @@ def scene(draw, kind, x, y, w, h):
         draw.line([cx, y + 16, cx, y + h - 24], fill=NAVY, width=3)
         draw.line([cx - 18, y + 26, cx + 18, y + 26], fill=NAVY, width=3)
     elif kind == "nuclear":
-        draw.ellipse([cx - 24, cy - 24, cx + 24, cy + 24], fill=(201, 162, 39))
-        draw.ellipse([cx - 15, cy - 15, cx + 15, cy + 15], fill=(60, 60, 60))
+        draw.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=(201, 162, 39))
+        draw.ellipse([cx - 10, cy - 10, cx + 10, cy + 10], fill=(60, 60, 60))
         for a in (0, 120, 240):
             import math
-            x1 = cx + int(20 * math.cos(math.radians(a)))
-            y1 = cy + int(20 * math.sin(math.radians(a)))
-            draw.ellipse([x1 - 6, y1 - 6, x1 + 6, y1 + 6], fill=(201, 162, 39))
+            x1 = cx + int(13 * math.cos(math.radians(a)))
+            y1 = cy + int(13 * math.sin(math.radians(a)))
+            draw.ellipse([x1 - 5, y1 - 5, x1 + 5, y1 + 5], fill=(201, 162, 39))
         draw.rectangle([x, y + h - 12, x + w, y + h], fill=(90, 84, 70))
     elif kind == "migration":
         draw.ellipse([cx - 30, cy - 8, cx + 30, cy + 8], fill=(250, 246, 230))
         draw.polygon([(cx + 28, cy - 8), (cx + 44, cy), (cx + 28, cy + 8)], fill=(250, 246, 230))
-        draw.polygon([(cx - 10, cy - 8), (cx - 2, cy - 22), (cx + 6, cy - 8)], fill=(20, 33, 61))
+        draw.polygon([(cx - 10, cy - 8), (cx - 2, cy - 14), (cx + 6, cy - 8)], fill=(20, 33, 61))
         draw.line([x + 8, y + h - 8, x + w - 8, y + h - 8], fill=(120, 110, 95), width=2)
     elif kind == "budget":
-        bars = [18, 30, 44, 58]
+        bars = [int((h - 14) * f) for f in (0.31, 0.52, 0.76, 1.0)]
         for i, bh in enumerate(bars):
             bx = x + 12 + i * (w // 5)
             draw.rectangle([bx, y + h - 12 - bh, bx + 18, y + h - 12], fill=(20, 33, 61) if i < 3 else (176, 30, 40))
         draw.line([x + 8, y + h - 12, x + w - 8, y + h - 12], fill=NAVY, width=2)
     elif kind == "blast":
-        draw.ellipse([cx - 22, cy - 20, cx + 22, cy + 20], fill=(255, 140, 40))
+        draw.ellipse([cx - 22, y + 1, cx + 22, y + h - 1], fill=(255, 140, 40))
         draw.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=(255, 220, 90))
         draw.rectangle([x, y + h - 16, x + w, y + h], fill=(90, 70, 50))
         draw.rectangle([x + 10, y + h - 34, x + 26, y + h - 16], fill=(120, 110, 100))
@@ -283,7 +282,7 @@ def scene(draw, kind, x, y, w, h):
     elif kind == "arrest":
         draw.rectangle([x, y + h - 14, x + w, y + h], fill=(90, 84, 70))
         draw.rectangle([cx - 26, y + 12, cx + 26, y + h - 14], fill=(200, 190, 165))
-        draw.polygon([(cx - 26, y + 12), (cx, y - 6), (cx + 26, y + 12)], fill=(176, 30, 40))
+        draw.polygon([(cx - 26, y + 12), (cx, y + 2), (cx + 26, y + 12)], fill=(176, 30, 40))
         draw.rectangle([cx - 6, y + h - 40, cx + 6, y + h - 14], fill=(60, 50, 40))
     elif kind == "tank":
         draw.rectangle([x, y + h - 16, x + w, y + h], fill=(120, 110, 90))
@@ -294,13 +293,13 @@ def scene(draw, kind, x, y, w, h):
             draw.ellipse([wx, cy + 6, wx + 8, cy + 14], fill=(40, 40, 40))
     elif kind == "sub":
         draw.ellipse([cx - 36, cy - 10, cx + 36, cy + 12], fill=(40, 55, 75))
-        draw.rectangle([cx - 8, cy - 22, cx + 8, cy - 8], fill=(40, 55, 75))
+        draw.rectangle([cx - 8, y + 2, cx + 8, cy - 8], fill=(40, 55, 75))
         draw.polygon([(cx + 36, cy - 2), (cx + 46, cy + 2), (cx + 36, cy + 6)], fill=(40, 55, 75))
         draw.rectangle([x, y + h - 10, x + w, y + h], fill=(90, 110, 130))
         for wx in range(x + 6, x + w - 6, 18):
             draw.ellipse([wx, y + 6, wx + 4, y + 10], fill=(255, 255, 255))
     elif kind == "chart":
-        pts = [(x + 8, y + h - 18), (x + w // 3, y + h - 34), (x + 2 * w // 3, y + h - 52), (x + w - 8, y + h - 44)]
+        pts = [(x + 8, y + int(h * 0.70)), (x + w // 3, y + int(h * 0.45)), (x + 2 * w // 3, y + int(h * 0.15)), (x + w - 8, y + int(h * 0.30))]
         draw.line(pts, fill=(176, 30, 40), width=3)
         for px, py in pts:
             draw.ellipse([px - 3, py - 3, px + 3, py + 3], fill=NAVY)
@@ -376,14 +375,6 @@ def draw_map(draw, img, x, y, w, h):
 
 
 # ---------------------------------------------------------------- build
-def trunc(draw, text, fnt, width):
-    if draw.textlength(text, font=fnt) <= width:
-        return text
-    while text and draw.textlength(text + "…", font=fnt) > width:
-        text = text[:-1]
-    return text + "…"
-
-
 def build():
     img = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(img)
@@ -481,15 +472,15 @@ def build():
         badge(d, hx + hw - 30, hy + hh - 16, bd, size=9)
 
     # section header
-    y0 = 524
+    y0 = 522
     f_sec = font(SANS_B, 11)
     d.text((24, y0), "THE WORLD, REGION BY REGION  —  12 STORIES",
            font=f_sec, fill=NAVY)
     d.line([24, y0 + 15, 1000, y0 + 15], fill=GOLD, width=1)
 
-    # (7) twelve cards, 4 x 3, every card with art (~41% of card height)
-    cy0, ch, cw, cgap, rgap = 544, 88, 236, 10, 4
-    f_chead = font(SANS_B, 11)
+    # (7) twelve cards, 4 x 3, every card with art (~40% of card height)
+    cy0, ch, cw, cgap, rgap = 541, 92, 236, 10, 2
+    f_chead = font(SANS_B, 10)
     f_cdeck = font(SANS, 9)
     f_csrc = font(SANS, 8)
     for idx, (num, _rg, head, deck, src, bd, art, _ll, _city) in enumerate(CARDS):
@@ -497,19 +488,23 @@ def build():
         cx = 24 + c * (cw + cgap)
         cy = cy0 + r * (ch + rgap)
         d.rectangle([cx, cy, cx + cw, cy + ch], fill=PAPER, outline=(150, 140, 120), width=1)
-        scene(d, art, cx + 1, cy + 1, cw - 2, 36)
+        scene(d, art, cx + 1, cy + 1, cw - 2, 37)
         f_num2 = font(SANS_B, 10)
         d.ellipse([cx + 5, cy + 5, cx + 21, cy + 21], fill=RED, outline=(255, 255, 255), width=1)
         tw = d.textlength(str(num), font=f_num2)
         d.text((cx + 13 - tw / 2, cy + 7), str(num), font=f_num2, fill=(255, 255, 255))
-        yy = cy + 40
+        yy = cy + 39
         for ln in wrap(d, head, f_chead, cw - 10)[:2]:
             d.text((cx + 5, yy), ln, font=f_chead, fill=NAVY)
-            yy += 12
-        d.text((cx + 5, cy + ch - 24), trunc(d, deck, f_cdeck, cw - 10),
-               font=f_cdeck, fill=INK)
-        d.text((cx + 5, cy + ch - 13), "Source: " + src, font=f_csrc, fill=MUTED)
-        badge(d, cx + cw - 28, cy + ch - 15, bd, size=9)
+            yy += 11
+        # deck: full sentences, wrapped to at most 2 lines -- never truncated
+        yy = cy + 62
+        for ln in wrap(d, deck, f_cdeck, cw - 10)[:2]:
+            d.text((cx + 5, yy), ln, font=f_cdeck, fill=INK)
+            yy += 10
+        d.text((cx + 5, cy + ch - 10), "Source: " + src, font=f_csrc, fill=MUTED)
+        # badge sits on the art strip, never over deck text
+        badge(d, cx + cw - 28, cy + 22, bd, size=9)
 
     # (8) map + ALSO side by side
     my0 = 824
@@ -528,7 +523,7 @@ def build():
         if row > 10:
             continue
         line = "[%s] %s" % (bd, txt)
-        d.text((xx, yy), trunc(d, line, f_also, col_w - 4), font=f_also, fill=INK)
+        d.text((xx, yy), line, font=f_also, fill=INK)
 
     # (10) DATE CHECK red box + (11) HOW SURE legend box
     y0 = 960
@@ -594,10 +589,43 @@ def run_asserts():
     for _n, _r, _h, _d, _s, _b, _a, (lat, lon), city in CARDS:
         elat, elon = PIN_CHECK[city]
         assert abs(lat - elat) < 0.05 and abs(lon - elon) < 0.05, "pin mismatch: %s" % city
+    # render-fit: no headline/deck/ALSO text is ever cut off with an ellipsis.
+    # Every card deck wraps to at most 2 full lines, every headline to at most
+    # 2 lines, every ALSO line fits its column at full width.
+    _chk = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    _f_head = font(SANS_B, 10)
+    _f_deck = font(SANS, 9)
+    _f_also = font(SANS, 8)
+    _cw = 236 - 10
+    _col_w = (466 - 16) // 2
+    for _n, _r, _h, _dk, _s, _b, _a, _l, _c in CARDS:
+        assert len(wrap(_chk, _h, _f_head, _cw)) <= 2, "card headline over 2 lines: %s" % _h
+        _dl = wrap(_chk, _dk, _f_deck, _cw)
+        assert len(_dl) <= 2, "card deck over 2 lines: %s" % _dk
+        assert "…" not in _dk, "card deck truncated: %s" % _dk
+        assert _dk.endswith("."), "card deck not a full sentence: %s" % _dk
+    for _t, _bd in ALSO:
+        _line = "[%s] %s" % (_bd, _t)
+        assert "…" not in _line, "ALSO truncated: %s" % _t
+        assert _chk.textlength(_line, font=_f_also) <= _col_w - 4, "ALSO overflows column: %s" % _t
+    # DATE CHECK: every item must fit its column without colliding with the
+    # next item or the box edge (row 1 used to overlap: "25 NoAustralia…").
+    _f_dc = font(SANS, 8)
+    _dc_rows = {}
+    for _i, (_t, _w) in enumerate(DATE_CHECK):
+        _r, _c = divmod(_i, 4)
+        _dc_rows.setdefault(_r, []).append(_c)
+    for _i, (_t, _w) in enumerate(DATE_CHECK):
+        _r, _c = divmod(_i, 4)
+        _nxt = min([_cc for _cc in _dc_rows[_r] if _cc > _c], default=None)
+        _right = 32 + _nxt * 140 if _nxt is not None else 584
+        _lim = _right - (32 + _c * 140) - 4
+        assert _chk.textlength("✕ %s — %s" % (_t, _w), font=_f_dc) <= _lim, \
+            "DATE CHECK overflows column: %s" % _t
     # title font (68) is the largest text on the page
     assert 68 > 30 and 68 > 17 and 68 > 11, "title not largest"
-    # card art 36px of an 88px card = 41% (>= 40%)
-    assert 36 / 88 >= 0.40, "card art < 40% of card"
+    # card art 37px of a 92px card = 40% (>= 40%)
+    assert 37 / 92 >= 0.40, "card art < 40% of card"
     # hero art 100px of a 238px hero = 42%
     assert 100 / 238 >= 0.40, "hero art < 40% of hero"
     # map palette is dotted tan, never green schematic
@@ -607,7 +635,8 @@ def run_asserts():
     assert len(UTC_STRIP) >= 5, "UTC strip too short"
     print("asserts: 36 stories (3 heroes + 12 cards + 21 ALSO), regions sum 36,")
     print("  strip 6 numbers, DATE CHECK 7, HOW SURE 4, pins 12/12, title 68pt largest,")
-    print("  card art 41%, hero art 42%, banned phrases 0x, no duplicate headlines.")
+    print("  card art 40%, hero art 42%, banned phrases 0x, no duplicate headlines,")
+    print("  decks 12/12 full sentences (<=2 lines), ALSO 21/21 full lines, no ellipsis.")
 
 
 def main():
